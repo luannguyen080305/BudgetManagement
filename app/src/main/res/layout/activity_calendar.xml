@@ -1,0 +1,68 @@
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F5F5F5" tools:context=".view.CalendarActivity">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="?attr/actionBarSize">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/header_gradient" android:elevation="8dp" android:orientation="horizontal" android:padding="16dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+                    <LinearLayout android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/logo_circle" android:elevation="6dp" android:gravity="center" android:contentDescription="App Logo">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💰" android:textSize="24sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Expense Management" android:textColor="@android:color/white" android:textSize="18sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="System" android:textColor="#E8F4FD" android:textSize="14sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnAdminProfile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/admin_button_bg" android:elevation="4dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingVertical="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="7dp" android:text="👤" android:textSize="16sp"/>
+                    <TextView android:id="@+id/tvAdminUsername" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hello, Student" android:textColor="#333" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="▼" android:textColor="@android:color/white" android:textSize="10sp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@android:color/white" android:elevation="1dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="20dp" android:paddingVertical="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏠" android:textSize="18sp"/>
+                <TextView android:id="@+id/btnDashboard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="[Dashboard]" android:textColor="#5B9BD5" android:textSize="15sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="6dp" android:text="/" android:textColor="#BBBBBB" android:textSize="15sp"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Expense" android:textColor="#444444" android:textSize="15sp" android:textStyle="bold"/>
+                <LinearLayout android:id="@+id/btnExit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/button_exit_background" android:gravity="center" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:layout_marginStart="8dp">
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/exit" android:scaleType="fitCenter" android:layout_marginEnd="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Exit" android:textColor="#D32F2F" android:textSize="14sp" android:textStyle="bold"/>
+                </LinearLayout>
+            </LinearLayout>
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:elevation="1dp" android:background="#4CAF50" android:paddingHorizontal="16dp">
+                <ImageView android:id="@+id/ivCalendarBack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:src="@drawable/ic_arrow_back_ios" app:tint="@android:color/white" android:contentDescription="Previous Month"/>
+                <TextView android:id="@+id/tvMonthYear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:text="December 2025" android:textColor="@android:color/white" android:textSize="18sp" android:textStyle="bold"/>
+                <ImageView android:id="@+id/ivCalendarForward" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@drawable/ic_arrow_forward_ios" app:tint="@android:color/white" android:contentDescription="Next Month"/>
+            </RelativeLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="10dp" android:background="@android:color/white">
+                <TextView style="@style/DayOfWeek" android:text="Mon"/>
+                <TextView style="@style/DayOfWeek" android:text="Tue"/>
+                <TextView style="@style/DayOfWeek" android:text="Wed"/>
+                <TextView style="@style/DayOfWeek" android:text="Thu"/>
+                <TextView style="@style/DayOfWeek" android:text="Fri"/>
+                <TextView style="@style/DayOfWeek" android:text="Sat" android:textColor="#E53935"/>
+                <TextView style="@style/DayOfWeek" android:text="Sun" android:textColor="#E53935"/>
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/calendarRecyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@android:color/white" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.GridLayoutManager" app:spanCount="7" tools:itemCount="35" tools:listitem="@layout/calendar_day_cell"/>
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="16dp" app:cardCornerRadius="12dp" app:cardElevation="0dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="16dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                        <TextView android:id="@+id/tvBudgetLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Budget"/>
+                        <TextView android:id="@+id/tvBudgetValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1.000.000 VND" android:textColor="#4CAF50" android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                        <TextView android:id="@+id/tvExpenseLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Expense"/>
+                        <TextView android:id="@+id/tvExpenseValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-450.000 VND" android:textColor="#E53935" android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                        <TextView android:id="@+id/tvTotalLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total"/>
+                        <TextView android:id="@+id/tvTotalValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="550.000 VND" android:textColor="@android:color/black" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/transactionsRecyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" tools:itemCount="4" tools:listitem="@layout/list_item_expense"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <com.google.android.material.bottomappbar.BottomAppBar android:id="@+id/bottomAppBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" app:fabCradleMargin="10dp" app:fabCradleRoundedCornerRadius="10dp" app:fabCradleVerticalOffset="10dp" app:fabAlignmentMode="center">
+        <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNavigationView" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" app:menu="@menu/bottom_nav_menu" app:labelVisibilityMode="labeled"/>
+    </com.google.android.material.bottomappbar.BottomAppBar>
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fab" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="Add new expenses" android:src="@drawable/ic_add" app:backgroundTint="#4CAF50" app:layout_anchor="@id/bottomAppBar" app:tint="@android:color/white"/>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

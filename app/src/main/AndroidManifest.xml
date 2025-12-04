@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28"/>
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BasicAndroid">
+        <activity
+            android:name=".view.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".view.AdminActivity" android:exported="false"/>
+        <activity android:name=".view.StudentActivity" android:exported="false"/>
+        <activity android:name=".view.RegisterActivity" android:exported="false"/>
+
+        <activity android:name=".view.ExpenseActivity" android:exported="false"/>
+        <activity android:name=".view.BudgetActivity" android:exported="false"/>
+        <activity android:name=".view.ProfileStudentActivity" android:exported="false"/>
+
+        <activity android:name=".view.UserManagementActivity" android:exported="false"/>
+        <activity android:name=".view.CategoryManagementActivity" android:exported="false"/>
+        <activity android:name=".view.AddUserActivity" android:exported="false"/>
+        <activity android:name=".view.ViewUserActivity" android:exported="false"/>
+        <activity android:name=".view.EditUserActivity" android:exported="false"/>
+        <activity android:name=".view.DeleteUserActivity" android:exported="false"/>
+        <activity android:name=".view.AddCategoryActivity" android:exported="false"/>
+        <activity android:name=".view.ViewCategoryActivity" android:exported="false"/>
+        <activity android:name=".view.EditCategoryActivity" android:exported="false"/>
+        <activity android:name=".view.DeleteCategoryActivity" android:exported="false"/>
+        <activity android:name=".view.ReportActivity"  android:exported="false"/>
+        <activity android:name=".view.ReportDetailsAdminActivity"  android:exported="false"/>
+
+
+        <activity android:name=".view.NotificationActivity" android:exported="false"/>
+        <activity android:name=".view.ProfileActivity" android:exported="false"/>
+        <activity android:name=".view.EditProfileActivity" android:exported="false"/>
+        <activity android:name=".view.EditBudgetActivity" android:exported="false"/>
+        <activity android:name=".view.ViewBudgetActivity" android:exported="false"/>
+        <activity android:name=".view.ViewDetailsNotificationActivity" android:exported="true"/>
+
+        <activity android:name=".view.HomeActivity"  android:exported="true"/>
+        <activity android:name=".view.AddExpenseActivity"  android:exported="true"/>
+        <activity android:name=".view.CalendarActivity"  android:exported="true"/>
+        <activity android:name=".view.AnalysisActivity"  android:exported="true"/>
+        <activity android:name=".view.EditExpenseActivity"  android:exported="true"/>
+        <activity android:name=".view.ExpenseDetailActivity"  android:exported="true"/>
+
+    </application>
+
+</manifest>
